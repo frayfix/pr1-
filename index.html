@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автошкола Онлайн — Запись на вождение</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E🚗%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E🚗%3C/text%3E%3C/svg%3E">
+    <style>
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body {
+            margin: 0; min-height: 100vh;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #ede9fe 100%);
+            color: #1e293b; padding: 20px 15px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .container {
+            width: 100%; max-width: 980px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(30, 41, 59, 0.1);
+        }
+        h2, h3 { margin-top: 0; color: #0f172a; }
+        .login-box { max-width: 420px; margin: 10px auto; text-align: center; }
+        .logo-badge {
+            display: inline-block; background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: #fff; font-size: 28px; width: 64px; height: 64px; line-height: 64px;
+            border-radius: 18px; margin-bottom: 15px;
+        }
+        .role-switch { display: flex; background: #f1f5f9; padding: 5px; border-radius: 12px; margin-bottom: 18px; }
+        .role-btn {
+            flex: 1; padding: 10px; border: none; background: transparent;
+            border-radius: 9px; font-weight: 700; font-size: 14px; color: #64748b; cursor: pointer;
+        }
+        .role-btn.active { background: #fff; color: #4f46e5; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .sub-switch { display: flex; gap: 8px; margin-bottom: 16px; }
+        .sub-btn {
+            flex: 1; padding: 8px; border: 1px solid #e2e8f0; background: #f8fafc;
+            border-radius: 8px; font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer;
+        }
+        .sub-btn.active { background: #eef2ff; border-color: #c7d2fe; color: #4338ca; }
+        .week-switch {
+            display: flex; gap: 8px; background: #f1f5f9; padding: 5px;
+            border-radius: 12px; margin-bottom: 16px; max-width: 460px;
+        }
+        .week-btn {
+            flex: 1; padding: 9px 12px; border: none; background: transparent;
+            border-radius: 9px; font-size: 13px; font-weight: 700; color: #64748b; cursor: pointer;
+        }
+        .week-btn.active { background: #fff; color: #4f46e5; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .input-group { margin-bottom: 14px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 12px; color: #475569; text-transform: uppercase; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 11px 14px; border: 2px solid #e2e8f0;
+            border-radius: 12px; font-size: 15px; background: #f8fafc; color: #1e293b;
+        }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: #4f46e5; background: #fff; }
+        .btn-primary {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            color: #fff; border: none; border-radius: 12px;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+        }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; padding: 15px 20px; border-radius: 14px;
+            border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+        }
+        .user-pill { display: flex; align-items: center; gap: 12px; }
+        .avatar {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .instructor-tag {
+            display: inline-block; background: #e0e7ff; color: #4338ca;
+            padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-top: 3px;
+        }
+        .sub-badge {
+            display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+            padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-top: 4px;
+        }
+        .logout-btn {
+            background: #fff; color: #64748b; border: 1px solid #cbd5e1;
+            padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+        }
+        .tabs { display: flex; gap: 10px; background: #f1f5f9; padding: 6px; border-radius: 14px; margin-bottom: 22px; }
+        .tab-btn {
+            flex: 1; padding: 12px; border: none; background: transparent;
+            color: #64748b; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+        }
+        .tab-btn.active { background: #fff; color: #4f46e5; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06); }
+        .table-wrapper { overflow-x: auto; border-radius: 14px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        th, td { border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; padding: 9px 6px; text-align: center; }
+        th { background: #f8fafc; font-size: 13px; color: #334155; font-weight: 700; white-space: nowrap; }
+        .time-col { font-weight: 700; background: #f8fafc; white-space: nowrap; font-size: 13px; color: #475569; }
+        .slot-btn { width: 100%; padding: 9px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .slot-free { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .slot-selected { background: #4f46e5; color: #fff; }
+        .slot-busy { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+        .slot-mine { background: #dbeafe; color: #1d4ed8; cursor: not-allowed; border: 1px solid #93c5fd; }
+        .slot-mine-done { background: #dcfce7; color: #15803d; cursor: not-allowed; border: 1px solid #86efac; }
+        .slot-inst-booked { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; cursor: pointer; }
+        .slot-inst-done { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; cursor: pointer; }
+        .confirm-bar {
+            margin-top: 20px; padding: 16px 20px; background: #eef2ff; border: 1px solid #c7d2fe;
+            border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .next-lesson-card {
+            background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+            color: #fff; padding: 20px 24px; border-radius: 16px; margin-bottom: 16px;
+        }
+        .stats-bar {
+            background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+            padding: 12px 18px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; font-size: 14px;
+        }
+        .profile-phone-card {
+            background: #f8fafc; border: 1px solid #e2e8f0; color: #334155;
+            padding: 12px 18px; border-radius: 12px; margin-bottom: 14px; font-size: 14px;
+        }
+        .booking-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0;
+            border-radius: 12px; margin-bottom: 10px;
+        }
+        .btn-cancel {
+            background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
+            padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+        }
+        .btn-confirm-done {
+            background: #10b981; color: #fff; border: none;
+            padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+        }
+        .badge-done {
+            background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+            padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 12px;
+        }
+        .paywall-box {
+            max-width: 460px; margin: 20px auto; text-align: center;
+            background: #fff1f2; border: 2px solid #fecdd3; padding: 30px; border-radius: 18px;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="login-screen" class="login-box">
+        <div class="logo-badge">🚗</div>
+        <h2>Запись на вождение</h2>
+        <p style="color: #64748b; margin-bottom: 20px; font-size: 14px;">Выберите роль и заполните данные</p>
+        
+        <div class="role-switch">
+            <button type="button" class="role-btn active" id="role-student-btn">Я ученик</button>
+            <button type="button" class="role-btn" id="role-instructor-btn">Я инструктор</button>
+        </div>
+
+        <div id="student-fields">
+            <div class="input-group">
+                <label>Выберите автошколу</label>
+                <select id="student-school-select">
+                    <option value="">Загрузка списка автошкол...</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Ваше Имя</label>
+                <input type="text" id="student-name" placeholder="Например: Дмитрий">
+            </div>
+            <div class="input-group">
+                <label>Ваша Фамилия</label>
+                <input type="text" id="student-surname" placeholder="Например: Столяров">
+            </div>
+            <div class="input-group">
+                <label>Ваш номер телефона</label>
+                <input type="tel" id="student-phone" placeholder="Например: +7 999 123-45-67">
+            </div>
+            <div class="input-group">
+                <label>Имя инструктора</label>
+                <input type="text" id="instructor-name" placeholder="Например: Алексей">
+            </div>
+            <div class="input-group">
+                <label>Фамилия инструктора</label>
+                <input type="text" id="instructor-surname" placeholder="Например: Смирнов">
+            </div>
+        </div>
+
+        <div id="instructor-fields" class="hidden">
+            <div class="sub-switch">
+                <button type="button" class="sub-btn active" id="inst-mode-login">Вход в аккаунт</button>
+                <button type="button" class="sub-btn" id="inst-mode-reg">Регистрация</button>
+            </div>
+            <div class="input-group">
+                <label>Автошкола</label>
+                <select id="inst-school-select">
+                    <option value="new_school">+ Добавить новую автошколу</option>
+                </select>
+            </div>
+            <div class="input-group" id="inst-new-school-group">
+                <label>Название новой автошколы</label>
+                <input type="text" id="inst-school-input" placeholder="Например: Светофор">
+            </div>
+            <div class="input-group">
+                <label>Имя инструктора</label>
+                <input type="text" id="inst-login-name" placeholder="Например: Алексей">
+            </div>
+            <div class="input-group">
+                <label>Фамилия инструктора</label>
+                <input type="text" id="inst-login-surname" placeholder="Например: Смирнов">
+            </div>
+            <div class="input-group">
+                <label>Личный пароль</label>
+                <input type="password" id="inst-login-pass" placeholder="Введите ваш пароль">
+            </div>
+            <div class="input-group hidden" id="inst-pass-confirm-group">
+                <label>Повторите пароль</label>
+                <input type="password" id="inst-login-pass-confirm" placeholder="Повторите пароль ещё раз">
+            </div>
+        </div>
+
+        <button type="button" id="login-btn" class="btn-primary">Войти в приложение</button>
+    </div>
+
+    <div id="paywall-screen" class="paywall-box hidden">
+        <div style="font-size: 46px; margin-bottom: 10px;">🔒</div>
+        <h2 style="color: #9f1239; margin-bottom: 10px;">Пробный период завершён</h2>
+        <p style="color: #475569; font-size: 15px; line-height: 1.5; margin-bottom: 18px;">
+            Бесплатный 30-дневный пробный период для автошколы <strong id="paywall-school-name"></strong> истёк.<br>
+            Для продолжения работы необходимо продлить подписку.
+        </p>
+        <div style="background: #fff; border: 1px solid #fecdd3; border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+            <div style="font-size: 13px; color: #64748b;">Стоимость продления:</div>
+            <div style="font-size: 26px; font-weight: 800; color: #0f172a;">500 ₽ / месяц</div>
+        </div>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+            Свяжитесь с администратором сервиса для активации подписки вашей автошколы.
+        </p>
+        <button type="button" id="paywall-logout-btn" class="logout-btn" style="width: 100%; padding: 12px;">Выйти из аккаунта</button>
+    </div>
+
+    <div id="student-screen" class="hidden">
+        <div class="header">
+            <div class="user-pill">
+                <div class="avatar" id="user-avatar">Д</div>
+                <div>
+                    <strong id="user-display" style="font-size: 16px;"></strong><br>
+                    <span class="instructor-tag">Автошкола «<span id="school-display"></span>» • Инструктор: <span id="instructor-display"></span></span>
+                </div>
+            </div>
+            <button type="button" class="logout-btn" id="logout-btn-1">Выйти</button>
+        </div>
+        <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-book">📅 Записаться</button>
+            <button type="button" class="tab-btn" id="tab-profile">👤 Личный кабинет (<span id="count-badge">0</span>)</button>
+        </div>
+        <div id="view-book">
+            <div class="week-switch">
+                <button type="button" class="week-btn active" id="stud-week-0">Текущая неделя</button>
+                <button type="button" class="week-btn" id="stud-week-1">Следующая неделя</button>
+            </div>
+            <p style="font-size: 14px; color: #64748b; margin-top: 0;">Выберите свободное окошко (<span id="student-duration-hint">1 ч. 30 мин.</span>). Лимит: <strong>до <span id="student-limit-hint">3</span> записей в неделю</strong>.</p>
+            <div class="table-wrapper">
+                <table id="schedule-table"></table>
+            </div>
+            <div id="confirm-bar" class="confirm-bar hidden">
+                <div>
+                    <span style="color: #4338ca; font-size: 13px; display: block;">Выбранное время:</span>
+                    <strong id="selected-slot-text" style="font-size: 16px; color: #1e1b4b;"></strong>
+                </div>
+                <button type="button" id="confirm-btn" class="btn-primary" style="width: auto; padding: 12px 24px;">Записаться</button>
+            </div>
+        </div>
+        <div id="view-profile" class="hidden">
+            <div id="student-phone-display" class="profile-phone-card"></div>
+            <div id="top-booking-container"></div>
+            <div id="student-stats-bar" class="stats-bar"></div>
+            <h3 style="font-size: 17px; margin-bottom: 12px;">Ваши активные записи</h3>
+            <div id="bookings-list"></div>
+        </div>
+    </div>
+
+    <div id="instructor-screen" class="hidden">
+        <div class="header">
+            <div class="user-pill">
+                <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ea580c);">И</div>
+                <div>
+                    <strong style="font-size: 16px;">Кабинет инструктора: <span id="inst-header-name"></span></strong><br>
+                    <span class="instructor-tag" style="background: #fef3c7; color: #92400e;">Автошкола «<span id="inst-school-display"></span>»</span>
+                    <span id="inst-sub-status" class="sub-badge"></span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="logout-btn" id="new-week-btn" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe;">🔄 Сдвинуть неделю вперёд</button>
+                <button type="button" class="logout-btn" id="logout-btn-2">Выйти</button>
+            </div>
+        </div>
+
+        <div class="schedule-settings" style="background: #f8fafc; padding: 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
+            <h3 style="font-size: 16px; margin-bottom: 12px;">⚙️ Настройка рабочего графика и ограничений</h3>
+            
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px;">Рабочие дни:</label>
+                <div id="inst-days-checkboxes" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <label style="cursor: pointer;"><input type="checkbox" value="0" checked> Пн</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="1" checked> Вт</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="2" checked> Ср</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="3" checked> Чт</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="4" checked> Пт</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="5" checked> Сб</label>
+                    <label style="cursor: pointer;"><input type="checkbox" value="6"> Вс</label>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Ограничений в неделю</label>
+                    <select id="inst-max-bookings" style="padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 15px; background: #fff;">
+                                                <option value="1">1 запись</option>
+                        <option value="2">2 записи</option>
+                        <option value="3" selected>3 записи</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Длительность</label>
+                    <select id="inst-duration" style="padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 15px; background: #fff;">
+                        <option value="1">1 час</option>
+                        <option value="1.5" selected>1 ч. 30 мин.</option>
+                        <option value="2">2 часа</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Начало работы</label>
+                    <select id="inst-start-hour" style="padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 15px; background: #fff;">
+                        <option value="8">08:00</option>
+                        <option value="9" selected>09:00</option>
+                        <option value="10">10:00</option>
+                        <option value="10.5">10:30</option>
+                        <option value="11">11:00</option>
+                        <option value="12">12:00</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Конец работы</label>
+                    <select id="inst-end-hour" style="padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 15px; background: #fff;">
+                        <option value="15">15:00</option>
+                        <option value="16">16:00</option>
+                        <option value="16.5">16:30</option>
+                        <option value="17">17:00</option>
+                        <option value="18" selected>18:00</option>
+                        <option value="19">19:00</option>
+                        <option value="19.5">19:30</option>
+                        <option value="20">20:00</option>
+                        <option value="21">21:00</option>
+                        <option value="22">22:00</option>
+                    </select>
+                </div>
+                <button type="button" id="save-schedule-btn" class="btn-primary" style="width: auto; padding: 11px 22px;">Сохранить график</button>
+            </div>
+        </div>
+
+        <div class="week-switch">
+            <button type="button" class="week-btn active" id="inst-week-0">Текущая неделя</button>
+            <button type="button" class="week-btn" id="inst-week-1">Следующая неделя</button>
+        </div>
+
+        <p style="font-size: 14px; color: #64748b; margin-top: 0;">Нажмите на ученика в таблице, чтобы увидеть его <strong>номер телефона</strong>, подтвердить занятие или отменить его.</p>
+        <div class="table-wrapper">
+            <table id="inst-schedule-table"></table>
+        </div>
+        <div id="inst-action-bar" class="confirm-bar hidden">
+            <div>
+                <span style="color: #4338ca; font-size: 12px; font-weight: 700; text-transform: uppercase; display: block;">Управление занятием</span>
+                <strong id="inst-selected-info" style="font-size: 15px; color: #1e1b4b; display: block;"></strong>
+                <span id="inst-selected-phone" style="font-size: 14px; color: #0f172a; font-weight: 600; margin-top: 4px; display: block;"></span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="inst-complete-btn" class="btn-confirm-done">✅ Подтвердить (Откатано)</button>
+                <button type="button" id="inst-cancel-btn" class="btn-cancel">❌ Отменить запись</button>
+                <button type="button" id="inst-close-bar-btn" class="logout-btn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    let db = null;
+
+    function loadScript(url, callback) {
+        const sc = document.createElement('script');
+        sc.src = url;
+        sc.onload = callback;
+        sc.onerror = function() { alert('Ошибка загрузки Firebase. Проверьте интернет или VPN.'); };
+        document.head.appendChild(sc);
+    }
+
+    const u1 = 'https://' + 'www.' + 'gstatic.com';
+    const u2 = '/firebasejs/' + '10.12.2/';
+    loadScript(u1 + u2 + 'firebase-app-compat.js', function() {
+        loadScript(u1 + u2 + 'firebase-firestore-compat.js', initAppWithFirebase);
+    });
+    const ALL_DAYS = new Array('Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс');
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+    let loginRole = 'student';
+    let instAuthMode = 'login';
+    let currentUser = null;
+    let selectedWeek = 0;
+    let selectedSlot = null;
+    let selectedInstBooking = null;
+    let allBookings = new Array();
+    let schoolsList = new Array();
+    let unsubscribeBookings = null;
+    let unsubscribeSchedule = null;
+
+        const DEFAULT_WEEK_CONFIG = {
+        workDays: new Array(0, 1, 2, 3, 4, 5),
+        startHour: 9,
+        endHour: 18,
+        duration: 1.5,
+        maxBookings: 3
+    };
+
+    let allWeeksSchedule = {
+        week0: Object.assign({}, DEFAULT_WEEK_CONFIG),
+        week1: Object.assign({}, DEFAULT_WEEK_CONFIG)
+    };
+
+    function getActiveWeekConfig() {
+        return (selectedWeek === 1) ? allWeeksSchedule.week1 : allWeeksSchedule.week0;
+    }
+
+    function syncScheduleUI() {
+        const cfg = getActiveWeekConfig();
+        const dur = Number(cfg.duration) || 1.5;
+        const maxB = Number(cfg.maxBookings) || 3;
+
+        if (currentUser && currentUser.role === 'instructor') {
+            const maxEl = document.getElementById('inst-max-bookings');
+            if (maxEl) maxEl.value = maxB;
+            const durEl = document.getElementById('inst-duration');
+            if (durEl) durEl.value = dur;
+            const startEl = document.getElementById('inst-start-hour');
+            if (startEl) startEl.value = cfg.startHour;
+            const endEl = document.getElementById('inst-end-hour');
+            if (endEl) endEl.value = cfg.endHour;
+
+            const cbs = document.querySelectorAll('#inst-days-checkboxes input');
+            cbs.forEach(function(cb) {
+                cb.checked = cfg.workDays.includes(Number(cb.value));
+            });
+
+            const saveBtn = document.getElementById('save-schedule-btn');
+            if (saveBtn) {
+                saveBtn.innerText = (selectedWeek === 1)
+                    ? 'Сохранить график (След. неделя)'
+                    : 'Сохранить график (Текущая неделя)';
+            }
+            renderInstructorTable();
+        } else if (currentUser) {
+            const hint = document.getElementById('student-duration-hint');
+            if (hint) hint.innerText = formatDurationText(dur);
+            const limHint = document.getElementById('student-limit-hint');
+            if (limHint) limHint.innerText = maxB;
+            renderAllStudent();
+        }
+    }
+
+    function bindClick(id, fn) {
+        const el = document.getElementById(id);
+        if (el) el.onclick = fn;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        bindClick('role-student-btn', function() { setLoginRole('student'); });
+        bindClick('role-instructor-btn', function() { setLoginRole('instructor'); });
+        bindClick('inst-mode-login', function() { setInstMode('login'); });
+        bindClick('inst-mode-reg', function() { setInstMode('register'); });
+        bindClick('login-btn', handleAuthSubmit);
+        bindClick('logout-btn-1', handleLogout);
+        bindClick('logout-btn-2', handleLogout);
+        bindClick('paywall-logout-btn', handleLogout);
+        bindClick('tab-book', function() { switchTab('book'); });
+        bindClick('tab-profile', function() { switchTab('profile'); });
+        bindClick('confirm-btn', confirmBooking);
+        bindClick('save-schedule-btn', saveInstructorSchedule);
+        bindClick('new-week-btn', startNewWeek);
+
+        bindClick('stud-week-0', function() { setSelectedWeek(0); });
+        bindClick('stud-week-1', function() { setSelectedWeek(1); });
+        bindClick('inst-week-0', function() { setSelectedWeek(0); });
+        bindClick('inst-week-1', function() { setSelectedWeek(1); });
+
+        bindClick('inst-complete-btn', confirmLessonDone);
+        bindClick('inst-cancel-btn', cancelSelectedInstBooking);
+        bindClick('inst-close-bar-btn', function() {
+            selectedInstBooking = null;
+            const bar = document.getElementById('inst-action-bar');
+            if (bar) bar.classList.add('hidden');
+        });
+
+        const instSelect = document.getElementById('inst-school-select');
+        if (instSelect) {
+            instSelect.onchange = function() {
+                const newGrp = document.getElementById('inst-new-school-group');
+                if (newGrp) newGrp.classList.toggle('hidden', instSelect.value !== 'new_school');
+            };
+        }
+
+        const savedUser = localStorage.getItem('driving_user');
+        if (savedUser) {
+            try {
+                currentUser = JSON.parse(savedUser);
+                showScreenByRole();
+            } catch (e) {
+                localStorage.removeItem('driving_user');
+            }
+        }
+    });
+
+    function initAppWithFirebase() {
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOEJf4wJGxitHOxyVck0KQqV6vLGUfQsA",
+            authDomain: "://firebaseapp.com",
+            projectId: "driving-school-2c23b",
+            storageBucket: "driving-school-2c23b.firebasestorage.app",
+            messagingSenderId: "961314886650",
+            appId: "1:961314886650:web:e7e88992a19b3f247c8a43"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+
+        db.collection('schools').onSnapshot(function(snapshot) {
+            schoolsList = new Array();
+            snapshot.forEach(function(doc) {
+                const d = doc.data();
+                d.key = doc.id;
+                schoolsList.push(d);
+            });
+            populateSchoolDropdowns();
+        });
+
+        if (currentUser) {
+            verifySubscriptionAndStart();
+        }
+    }
+
+    function populateSchoolDropdowns() {
+        const studSel = document.getElementById('student-school-select');
+        const instSel = document.getElementById('inst-school-select');
+
+        if (studSel) {
+            const prevVal = studSel.value;
+            studSel.innerHTML = '';
+            if (schoolsList.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.innerText = 'Пока нет зарегистрированных автошкол';
+                studSel.appendChild(opt);
+            } else {
+                const defOpt = document.createElement('option');
+                defOpt.value = '';
+                defOpt.innerText = '— Выберите вашу автошколу —';
+                studSel.appendChild(defOpt);
+
+                schoolsList.forEach(function(s) {
+                    const opt = document.createElement('option');
+                    opt.value = s.key;
+                    opt.innerText = s.name;
+                    studSel.appendChild(opt);
+                });
+                if (prevVal) studSel.value = prevVal;
+            }
+        }
+
+        if (instSel) {
+            const prevInstVal = instSel.value;
+            instSel.innerHTML = '';
+            schoolsList.forEach(function(s) {
+                const opt = document.createElement('option');
+                opt.value = s.key;
+                opt.innerText = s.name;
+                instSel.appendChild(opt);
+            });
+            const newOpt = document.createElement('option');
+            newOpt.value = 'new_school';
+            newOpt.innerText = '+ Добавить новую автошколу';
+            instSel.appendChild(newOpt);
+
+            if (prevInstVal && (prevInstVal === 'new_school' || schoolsList.some(function(x) { return x.key === prevInstVal; }))) {
+                instSel.value = prevInstVal;
+            } else if (schoolsList.length > 0 && instAuthMode === 'login') {
+                instSel.value = schoolsList.at(0).key;
+            } else {
+                instSel.value = 'new_school';
+            }
+            const newGrp = document.getElementById('inst-new-school-group');
+            if (newGrp) newGrp.classList.toggle('hidden', instSel.value !== 'new_school');
+        }
+    }
+
+    function setLoginRole(role) {
+        loginRole = role;
+        document.getElementById('role-student-btn').classList.toggle('active', role === 'student');
+        document.getElementById('role-instructor-btn').classList.toggle('active', role === 'instructor');
+        document.getElementById('student-fields').classList.toggle('hidden', role !== 'student');
+        document.getElementById('instructor-fields').classList.toggle('hidden', role !== 'instructor');
+        updateSubmitButtonText();
+    }
+
+    function setInstMode(mode) {
+        instAuthMode = mode;
+        document.getElementById('inst-mode-login').classList.toggle('active', mode === 'login');
+        document.getElementById('inst-mode-reg').classList.toggle('active', mode === 'register');
+        document.getElementById('inst-pass-confirm-group').classList.toggle('hidden', mode !== 'register');
+        updateSubmitButtonText();
+    }
+
+    function updateSubmitButtonText() {
+        const btn = document.getElementById('login-btn');
+        if (btn) {
+            btn.innerText = (loginRole === 'instructor' && instAuthMode === 'register')
+                ? 'Зарегистрировать инструктора'
+                : 'Войти в приложение';
+        }
+    }
+
+    async function handleAuthSubmit() {
+        const btn = document.getElementById('login-btn');
+        btn.disabled = true;
+        btn.innerText = 'Подключение...';
+
+        try {
+            if (!db) {
+                alert('База данных ещё подключается, подождите 2 секунды и нажмите снова.');
+                return;
+            }
+
+            if (loginRole === 'student') {
+                const schoolKey = document.getElementById('student-school-select').value;
+                const name = document.getElementById('student-name').value.trim();
+                const surname = document.getElementById('student-surname').value.trim();
+                const phone = document.getElementById('student-phone').value.trim();
+                const instName = document.getElementById('instructor-name').value.trim();
+                const instSurname = document.getElementById('instructor-surname').value.trim();
+
+                if (!schoolKey) { alert('Выберите автошколу из списка!'); return; }
+                if (!name || !surname || !phone || !instName || !instSurname) {
+                    alert('Пожалуйста, заполните все поля, включая номер телефона!');
+                    return;
+                }
+const foundSchool = schoolsList.find(function(s) { return s.key === schoolKey; });
+const displaySchool = foundSchool ? foundSchool.name : schoolKey;
+const cleanStudentName = (name + ' ' + surname).replace(/\s+/g, ' ');
+const cleanInstFull = (instName + ' ' + instSurname).replace(/\s+/g, ' ');
+currentUser = {
+role: 'student',
+id: (schoolKey + '_' + cleanStudentName).toLowerCase(),
+fullName: cleanStudentName,
+phone: phone,
+firstLetter: name.charAt(0).toUpperCase(),
+school: schoolKey,
+displaySchool: displaySchool,
+instructor: cleanInstFull.toLowerCase(),
+displayInst: cleanInstFull
+};
+} else {
+const selVal = document.getElementById('inst-school-select').value;
+let schoolKey = '';
+let displaySchool = '';
+if (selVal === 'new_school') {
+const rawSchool = document.getElementById('inst-school-input').value.trim();
+if (!rawSchool) { alert('Введите название новой автошколы!'); return; }
+schoolKey = rawSchool.toLowerCase().replace(/\s+/g, '_');
+displaySchool = rawSchool;
+} else {
+schoolKey = selVal;
+const found = schoolsList.find(function(s) { return s.key === schoolKey; });
+displaySchool = found ? found.name : schoolKey;
+}
+const instName = document.getElementById('inst-login-name').value.trim();
+const instSurname = document.getElementById('inst-login-surname').value.trim();
+const pass = document.getElementById('inst-login-pass').value.trim();
+if (!instName || !instSurname || !pass) { alert('Заполните все поля!'); return; }
+const cleanInstFull = (instName + ' ' + instSurname).replace(/\s+/g, ' ');
+const docId = (schoolKey + '' + cleanInstFull).toLowerCase().replace(/\s+/g, '');
+const docRef = db.collection('instructors').doc(docId);
+const docSnap = await docRef.get();
+if (instAuthMode === 'register') {
+const passConfirm = document.getElementById('inst-login-pass-confirm').value.trim();
+if (pass.length < 4) { alert('Пароль должен быть не короче 4 символов!'); return; }
+if (pass !== passConfirm) { alert('Пароли не совпадают!'); return; }
+if (docSnap.exists) { alert('Инструктор с таким именем и фамилией в этой автошколе уже зарегистрирован!'); return; }
+const schoolDocRef = db.collection('schools').doc(schoolKey);
+const schoolSnap = await schoolDocRef.get();
+if (!schoolSnap.exists) {
+await schoolDocRef.set({
+name: displaySchool,
+trialStart: Date.now(),
+paidUntil: 0,
+unlimited: false
+});
+}
+await docRef.set({
+school: schoolKey,
+displaySchool: displaySchool,
+name: instName,
+surname: instSurname,
+fullName: cleanInstFull,
+password: pass
+});
+alert('Аккаунт инструктора «' + cleanInstFull + '» создан! Активирован пробный период 30 дней.');
+} else {
+if (!docSnap.exists) { alert('Инструктор не найден. Проверьте данные или сначала зарегистрируйтесь!'); return; }
+if (docSnap.data().password !== pass) { alert('Неверный пароль!'); return; }
+}
+const savedData = docSnap.exists ? docSnap.data() : { displaySchool: displaySchool, fullName: cleanInstFull };
+currentUser = {
+role: 'instructor',
+school: schoolKey,
+displaySchool: savedData.displaySchool || displaySchool,
+instructor: cleanInstFull.toLowerCase(),
+displayInst: savedData.fullName || cleanInstFull
+};
+}
+localStorage.setItem('driving_user', JSON.stringify(currentUser));
+verifySubscriptionAndStart();
+} catch (err) {
+alert('Ошибка Firebase: ' + err.message);
+} finally {
+btn.disabled = false;
+updateSubmitButtonText();
+}
+}
+async function verifySubscriptionAndStart() {
+try {
+const schoolDoc = await db.collection('schools').doc(currentUser.school).get();
+const now = Date.now();
+let isExpired = false;
+let statusLabel = 'Пробный период (30 дней)';
+if (schoolDoc.exists) {
+const sData = schoolDoc.data();
+if (sData.unlimited) {
+statusLabel = 'Безлимитный доступ';
+} else if (sData.paidUntil && sData.paidUntil > now) {
+const daysLeft = Math.ceil((sData.paidUntil - now) / (24 * 60 * 60 * 1000));
+statusLabel = 'Подписка активна (осталось ' + daysLeft + ' дн.)';
+} else {
+const trialStart = sData.trialStart || now;
+const trialEnd = trialStart + THIRTY_DAYS_MS;
+if (now > trialEnd) {
+isExpired = true;
+} else {
+const trialLeft = Math.ceil((trialEnd - now) / (24 * 60 * 60 * 1000));
+statusLabel = 'Пробный период: осталось ' + trialLeft + ' дн.';
+}
+}
+}
+if (isExpired) {
+document.getElementById('login-screen').classList.add('hidden');
+document.getElementById('student-screen').classList.add('hidden');
+document.getElementById('instructor-screen').classList.add('hidden');
+document.getElementById('paywall-school-name').innerText = currentUser.displaySchool || currentUser.school;
+document.getElementById('paywall-screen').classList.remove('hidden');
+return;
+}
+const subBadge = document.getElementById('inst-sub-status');
+if (subBadge) subBadge.innerText = statusLabel;
+showScreenByRole();
+startRealtimeListeners();
+} catch (e) {
+showScreenByRole();
+startRealtimeListeners();
+}
+}
+function showScreenByRole() {
+document.getElementById('login-screen').classList.add('hidden');
+document.getElementById('paywall-screen').classList.add('hidden');
+selectedWeek = 0;
+const wButtons = new Array('stud-week-0', 'stud-week-1', 'inst-week-0', 'inst-week-1');
+wButtons.forEach(function(id) {
+const btn = document.getElementById(id);
+if (btn) btn.classList.toggle('active', id.endsWith('-0'));
+});
+if (currentUser.role === 'instructor') {
+document.getElementById('instructor-screen').classList.remove('hidden');
+document.getElementById('inst-header-name').innerText = currentUser.displayInst || currentUser.instructor;
+document.getElementById('inst-school-display').innerText = currentUser.displaySchool || currentUser.school;
+} else {
+document.getElementById('student-screen').classList.remove('hidden');
+document.getElementById('user-display').innerText = currentUser.fullName;
+document.getElementById('user-avatar').innerText = currentUser.firstLetter || 'У';
+document.getElementById('school-display').innerText = currentUser.displaySchool || currentUser.school;
+document.getElementById('instructor-display').innerText = currentUser.displayInst || currentUser.instructor;
+}
+}
+function startRealtimeListeners() {
+if (!db || !currentUser) return;
+if (unsubscribeSchedule) unsubscribeSchedule();
+const schedId = (currentUser.school + '' + currentUser.instructor).replace(/\s+/g, '');
+unsubscribeSchedule = db.collection('schedules').doc(schedId).onSnapshot(function(doc) {
+if (doc.exists) {
+const data = doc.data();
+if (data.week0 && data.week1) {
+allWeeksSchedule = {
+week0: Object.assign({}, DEFAULT_WEEK_CONFIG, data.week0),
+week1: Object.assign({}, DEFAULT_WEEK_CONFIG, data.week1)
+};
+} else {
+const legacy = Object.assign({}, DEFAULT_WEEK_CONFIG, data);
+allWeeksSchedule = {
+week0: Object.assign({}, legacy),
+week1: Object.assign({}, legacy)
+};
+}
+} else {
+allWeeksSchedule = {
+week0: Object.assign({}, DEFAULT_WEEK_CONFIG),
+week1: Object.assign({}, DEFAULT_WEEK_CONFIG)
+};
+}
+syncScheduleUI();
+});
+if (unsubscribeBookings) unsubscribeBookings();
+unsubscribeBookings = db.collection('bookings')
+.where('school', '==', currentUser.school)
+.where('instructor', '==', currentUser.instructor)
+.onSnapshot(function(snapshot) {
+allBookings = new Array();
+snapshot.forEach(function(doc) {
+const item = doc.data();
+item.docId = doc.id;
+allBookings.push(item);
+});
+if (currentUser.role === 'instructor') {
+renderInstructorTable();
+} else {
+renderAllStudent();
+}
+});
+}
+function handleLogout() {
+if (typeof unsubscribeBookings === 'function') { unsubscribeBookings(); unsubscribeBookings = null; }
+if (typeof unsubscribeSchedule === 'function') { unsubscribeSchedule(); unsubscribeSchedule = null; }
+localStorage.removeItem('driving_user');
+currentUser = null;
+selectedSlot = null;
+selectedInstBooking = null;
+const inputs = document.querySelectorAll('input[type="text"], input[type="password"], input[type="tel"]');
+inputs.forEach(function(inp) { inp.value = ''; });
+const idsToHide = new Array('confirm-bar', 'inst-action-bar', 'student-screen', 'instructor-screen', 'paywall-screen');
+idsToHide.forEach(function(id) {
+const el = document.getElementById(id);
+if (el) el.classList.add('hidden');
+});
+const loginScreen = document.getElementById('login-screen');
+if (loginScreen) loginScreen.classList.remove('hidden');
+}
+function setSelectedWeek(wIdx) {
+selectedWeek = wIdx;
+selectedSlot = null;
+selectedInstBooking = null;
+const cBar = document.getElementById('confirm-bar');
+if (cBar) cBar.classList.add('hidden');
+const iBar = document.getElementById('inst-action-bar');
+if (iBar) iBar.classList.add('hidden');
+const wButtons = new Array('stud-week-0', 'stud-week-1', 'inst-week-0', 'inst-week-1');
+wButtons.forEach(function(id) {
+const btn = document.getElementById(id);
+if (btn) btn.classList.toggle('active', id.endsWith('-' + wIdx));
+});
+syncScheduleUI();
+}
+function getWeekDayLabel(dayIndex, weekOffset) {
+const wOff = Number(weekOffset) || 0;
+const now = new Date();
+const currentDay = now.getDay();
+const diffToMonday = (currentDay === 0) ? -6 : (1 - currentDay);
+const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday + (wOff * 7) + dayIndex);
+const dd = (targetDate.getDate() < 10 ? '0' : '') + targetDate.getDate();
+const mm = ((targetDate.getMonth() + 1) < 10 ? '0' : '') + (targetDate.getMonth() + 1);
+return ALL_DAYS.at(dayIndex) + ' (' + dd + '.' + mm + ')';
+}
+async function saveInstructorSchedule() {
+const checkboxes = document.querySelectorAll('#inst-days-checkboxes input:checked');
+const selectedDays = Array.from(checkboxes).map(function(cb) { return Number(cb.value); });
+const maxBookings = Number(document.getElementById('inst-max-bookings').value) || 3;
+const duration = Number(document.getElementById('inst-duration').value);
+const startHour = Number(document.getElementById('inst-start-hour').value);
+const endHour = Number(document.getElementById('inst-end-hour').value);
+if (selectedDays.length === 0) { alert('Выберите хотя бы один рабочий день!'); return; }
+if (startHour + duration > endHour + 0.01) {
+alert('Конец работы должен вмещать хотя бы одно занятие выбранной длительности!');
+return;
+}
+const btn = document.getElementById('save-schedule-btn');
+btn.disabled = true;
+btn.innerText = 'Сохранение...';
+try {
+const updatedCfg = {
+workDays: selectedDays,
+startHour: startHour,
+endHour: endHour,
+duration: duration,
+maxBookings: maxBookings
+};
+if (selectedWeek === 1) {
+allWeeksSchedule.week1 = updatedCfg;
+} else {
+allWeeksSchedule.week0 = updatedCfg;
+}
+const schedId = (currentUser.school + '' + currentUser.instructor).replace(/\s+/g, '');
+await db.collection('schedules').doc(schedId).set({
+school: currentUser.school,
+instructor: currentUser.instructor,
+week0: allWeeksSchedule.week0,
+week1: allWeeksSchedule.week1
+});
+renderInstructorTable();
+const weekName = (selectedWeek === 1) ? 'следующей недели' : 'текущей недели';
+alert('График для ' + weekName + ' сохранён!');
+} catch (err) {
+alert('Ошибка сохранения графика: ' + err.message);
+} finally {
+btn.disabled = false;
+syncScheduleUI();
+}
+}
+function formatHour(val) {
+const h = Math.floor(val);
+const m = Math.round((val - h) * 60);
+return (h < 10 ? '0' : '') + h + ':' + (m === 0 ? '00' : m);
+}
+function formatDurationText(dur) {
+if (dur === 1) return '1 час';
+if (dur === 2) return '2 часа';
+return '1 ч. 30 мин.';
+}
+function getSlotsForWeek(weekOffset) {
+const cfg = (Number(weekOffset) === 1) ? allWeeksSchedule.week1 : allWeeksSchedule.week0;
+const start = Number(cfg.startHour) || 9;
+const end = Number(cfg.endHour) || 18;
+const step = Number(cfg.duration) || 1.5;
+const list = new Array();
+let cur = start;
+let idx = 0;
+while (cur + step <= end + 0.01 && idx < 20) {
+list.push({
+label: formatHour(cur) + ' - ' + formatHour(cur + step),
+start: cur,
+end: cur + step,
+index: idx
+});
+cur = Math.round((cur + step) * 100) / 100;
+idx++;
+}
+return list;
+}
+function getActiveBookings() {
+return allBookings.filter(function(b) { return !b.archived; });
+}
+function renderAllStudent() {
+renderStudentTable();
+renderStudentProfile();
+}
+function renderStudentTable() {
+const table = document.getElementById('schedule-table');
+if (!table) return;
+table.innerHTML = '';
+const thead = document.createElement('thead');
+const headRow = document.createElement('tr');
+const thTime = document.createElement('th');
+thTime.innerText = 'Время';
+headRow.appendChild(thTime);
+ALL_DAYS.forEach(function(day, dIdx) {
+const th = document.createElement('th');
+th.innerText = getWeekDayLabel(dIdx, selectedWeek);
+headRow.appendChild(th);
+});
+thead.appendChild(headRow);
+table.appendChild(thead);
+const cfg = getActiveWeekConfig();
+const activeSlots = getSlotsForWeek(selectedWeek);
+const activeBookings = getActiveBookings();
+const tbody = document.createElement('tbody');
+activeSlots.forEach(function(slotObj) {
+const sIdx = slotObj.index;
+const tr = document.createElement('tr');
+const tdTime = document.createElement('td');
+tdTime.className = 'time-col';
+tdTime.innerText = slotObj.label;
+tr.appendChild(tdTime);
+ALL_DAYS.forEach(function(dayName, dIdx) {
+const td = document.createElement('td');
+const btn = document.createElement('button');
+btn.type = 'button';
+const isWorkDay = cfg.workDays.includes(dIdx);
+const booking = activeBookings.find(function(b) {
+const bWeek = Number(b.weekOffset) || 0;
+return bWeek === selectedWeek && b.dayIndex === dIdx && b.slotIndex === sIdx;
+});
+if (booking) {
+btn.disabled = true;
+const isMine = (booking.studentId === currentUser.id);
+if (isMine && booking.status === 'completed') {
+btn.className = 'slot-btn slot-mine-done';
+btn.innerText = '✅ Откатано';
+} else if (isMine) {
+btn.className = 'slot-btn slot-mine';
+btn.innerText = '✓ Ваша запись';
+} else {
+btn.className = 'slot-btn slot-busy';
+btn.innerText = 'Занято';
+}
+} else if (!isWorkDay) {
+btn.disabled = true;
+btn.className = 'slot-btn slot-busy';
+btn.innerText = 'Выходной';
+} else {
+const isSelected = selectedSlot && selectedSlot.weekOffset === selectedWeek && selectedSlot.dayIndex === dIdx && selectedSlot.slotIndex === sIdx;
+btn.className = isSelected ? 'slot-btn slot-free slot-selected' : 'slot-btn slot-free';
+btn.innerText = isSelected ? 'Выбрано' : 'Свободно';
+btn.onclick = function() { selectSlot(dIdx, sIdx); };
+}
+td.appendChild(btn);
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+}
+function selectSlot(dayIndex, slotIndex) {
+selectedSlot = { weekOffset: selectedWeek, dayIndex: dayIndex, slotIndex: slotIndex };
+const slotObj = getSlotsForWeek(selectedWeek).at(slotIndex);
+const weekTag = (selectedWeek === 1) ? ' (След. неделя)' : '';
+document.getElementById('selected-slot-text').innerText = getWeekDayLabel(dayIndex, selectedWeek) + ', ' + (slotObj ? slotObj.label : '') + weekTag;
+document.getElementById('confirm-bar').classList.remove('hidden');
+renderStudentTable();
+}
+async function confirmBooking() {
+if (!selectedSlot) return;
+const btn = document.getElementById('confirm-btn');
+btn.disabled = true;
+btn.innerText = 'Запись...';
+try {
+const targetCfg = (selectedSlot.weekOffset === 1) ? allWeeksSchedule.week1 : allWeeksSchedule.week0;
+const maxAllowed = Number(targetCfg.maxBookings) || 3;
+const activeBookings = getActiveBookings();
+const myBookingsThisWeek = activeBookings.filter(function(b) {
+const bWeek = Number(b.weekOffset) || 0;
+return b.studentId === currentUser.id && bWeek === selectedSlot.weekOffset;
+});
+if (myBookingsThisWeek.length >= maxAllowed) {
+alert('Инструктор установил ограничение: максимум ' + maxAllowed + ' занятий на эту неделю.');
+selectedSlot = null;
+document.getElementById('confirm-bar').classList.add('hidden');
+renderStudentTable();
+return;
+}
+const existingSnap = await db.collection('bookings')
+.where('school', '==', currentUser.school)
+.where('instructor', '==', currentUser.instructor)
+.where('dayIndex', '==', selectedSlot.dayIndex)
+.where('slotIndex', '==', selectedSlot.slotIndex)
+.get();
+let isTaken = false;
+existingSnap.forEach(function(doc) {
+const d = doc.data();
+const dWeek = Number(d.weekOffset) || 0;
+if (!d.archived && dWeek === selectedSlot.weekOffset) isTaken = true;
+});
+if (isTaken) {
+alert('Это время только что занял другой ученик!');
+selectedSlot = null;
+document.getElementById('confirm-bar').classList.add('hidden');
+return;
+}
+await db.collection('bookings').add({
+studentId: currentUser.id,
+studentName: currentUser.fullName,
+studentPhone: currentUser.phone || 'Не указан',
+school: currentUser.school,
+instructor: currentUser.instructor,
+weekOffset: selectedSlot.weekOffset,
+dayIndex: selectedSlot.dayIndex,
+slotIndex: selectedSlot.slotIndex,
+status: 'booked',
+archived: false,
+createdAt: Date.now()
+});
+selectedSlot = null;
+document.getElementById('confirm-bar').classList.add('hidden');
+} catch (err) {
+alert('Ошибка при записи: ' + err.message);
+} finally {
+btn.disabled = false;
+btn.innerText = 'Записаться';
+}
+}
+function renderStudentProfile() {
+const activeBookings = getActiveBookings();
+const myBookings = activeBookings
+.filter(function(b) { return b.studentId === currentUser.id; })
+.sort(function(a, b) {
+const aScore = ((Number(a.weekOffset) || 0) * 100) + (a.dayIndex * 10 + a.slotIndex);
+const bScore = ((Number(b.weekOffset) || 0) * 100) + (b.dayIndex * 10 + b.slotIndex);
+return aScore - bScore;
+});
+const totalCompleted = allBookings.filter(function(b) {
+return b.studentId === currentUser.id && b.status === 'completed';
+}).length;
+document.getElementById('count-badge').innerText = myBookings.length;
+document.getElementById('student-phone-display').innerText = '📱 Ваш телефон для связи с инструктором: ' + (currentUser.phone || 'Не указан');
+document.getElementById('student-stats-bar').innerText = '🏆 Всего откатано и подтверждено инструктором: ' + totalCompleted + ' занятий';
+const topContainer = document.getElementById('top-booking-container');
+const listContainer = document.getElementById('bookings-list');
+topContainer.innerHTML = '';
+listContainer.innerHTML = '';
+const upcoming = myBookings.filter(function(b) { return b.status !== 'completed'; });
+if (upcoming.length > 0) {
+const first = upcoming.at(0);
+const firstWeek = Number(first.weekOffset) || 0;
+const firstSlotObj = getSlotsForWeek(firstWeek).at(first.slotIndex) || { label: 'Занятие' };
+const card = document.createElement('div');
+card.className = 'next-lesson-card';
+card.innerText = '🔥 БЛИЖАЙШЕЕ ЗАНЯТИЕ: ' + getWeekDayLabel(first.dayIndex, firstWeek) + ', ' + firstSlotObj.label + ' (Инструктор: ' + (currentUser.displayInst || first.instructor) + ')';
+card.style.fontWeight = '700';
+topContainer.appendChild(card);
+}
+if (myBookings.length === 0) {
+const emptyMsg = document.createElement('p');
+emptyMsg.style.cssText = 'color: #64748b; background: #f8fafc; padding: 15px; border-radius: 12px; text-align: center;';
+emptyMsg.innerText = 'У вас пока нет активных записей.';
+listContainer.appendChild(emptyMsg);
+return;
+}
+myBookings.forEach(function(b) {
+const bWeek = Number(b.weekOffset) || 0;
+const slotObj = getSlotsForWeek(bWeek).at(b.slotIndex) || { label: 'Занятие' };
+const item = document.createElement('div');
+item.className = 'booking-item';
+const info = document.createElement('strong');
+const weekBadge = (bWeek === 1) ? ' [След. неделя]' : '';
+info.innerText = getWeekDayLabel(b.dayIndex, bWeek) + ' • ' + slotObj.label + weekBadge;
+item.appendChild(info);
+if (b.status === 'completed') {
+const badge = document.createElement('span');
+badge.className = 'badge-done';
+badge.innerText = '✅ Откатано';
+item.appendChild(badge);
+} else {
+const cancelBtn = document.createElement('button');
+cancelBtn.type = 'button';
+cancelBtn.className = 'btn-cancel';
+cancelBtn.innerText = 'Отменить';
+cancelBtn.onclick = function() { cancelBooking(b.docId); };
+item.appendChild(cancelBtn);
+}
+listContainer.appendChild(item);
+});
+}
+async function cancelBooking(docId) {
+if (!confirm('Отменить эту запись?')) return;
+await db.collection('bookings').doc(docId).delete();
+}
+function switchTab(tab) {
+document.getElementById('view-book').classList.toggle('hidden', tab !== 'book');
+document.getElementById('view-profile').classList.toggle('hidden', tab !== 'profile');
+document.getElementById('tab-book').classList.toggle('active', tab === 'book');
+document.getElementById('tab-profile').classList.toggle('active', tab === 'profile');
+}
+function renderInstructorTable() {
+const table = document.getElementById('inst-schedule-table');
+if (!table) return;
+table.innerHTML = '';
+const thead = document.createElement('thead');
+const headRow = document.createElement('tr');
+const thTime = document.createElement('th');
+thTime.innerText = 'Время';
+headRow.appendChild(thTime);
+ALL_DAYS.forEach(function(day, dIdx) {
+const th = document.createElement('th');
+th.innerText = getWeekDayLabel(dIdx, selectedWeek);
+headRow.appendChild(th);
+});
+thead.appendChild(headRow);
+table.appendChild(thead);
+const cfg = getActiveWeekConfig();
+const activeSlots = getSlotsForWeek(selectedWeek);
+const activeBookings = getActiveBookings();
+const tbody = document.createElement('tbody');
+activeSlots.forEach(function(slotObj) {
+const sIdx = slotObj.index;
+const tr = document.createElement('tr');
+const tdTime = document.createElement('td');
+tdTime.className = 'time-col';
+tdTime.innerText = slotObj.label;
+tr.appendChild(tdTime);
+ALL_DAYS.forEach(function(dayName, dIdx) {
+const td = document.createElement('td');
+const isWorkDay = cfg.workDays.includes(dIdx);
+const booking = activeBookings.find(function(b) {
+const bWeek = Number(b.weekOffset) || 0;
+return bWeek === selectedWeek && b.dayIndex === dIdx && b.slotIndex === sIdx;
+});
+if (booking) {
+const btn = document.createElement('button');
+btn.type = 'button';
+const isDone = (booking.status === 'completed');
+btn.className = isDone ? 'slot-btn slot-inst-done' : 'slot-btn slot-inst-booked';
+btn.innerText = (isDone ? '✅ ' : '👤 ') + booking.studentName;
+btn.onclick = function() { openInstActionBar(booking, slotObj.label); };
+td.appendChild(btn);
+} else if (!isWorkDay) {
+const span = document.createElement('span');
+span.style.cssText = 'color: #cbd5e1; font-size: 12px;';
+span.innerText = 'Выходной';
+td.appendChild(span);
+} else {
+const span = document.createElement('span');
+span.style.cssText = 'color: #94a3b8; font-size: 12px;';
+span.innerText = 'Свободно';
+td.appendChild(span);
+}
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+}
+function openInstActionBar(booking, slotLabel) {
+selectedInstBooking = booking;
+const bWeek = Number(booking.weekOffset) || 0;
+const statusText = (booking.status === 'completed') ? ' (Уже подтверждено)' : ' (Ожидает проведения)';
+document.getElementById('inst-selected-info').innerText =
+booking.studentName + ' • ' + getWeekDayLabel(booking.dayIndex, bWeek) + ', ' + slotLabel + statusText;
+document.getElementById('inst-selected-phone').innerText =
+'📞 Телефон ученика: ' + (booking.studentPhone || 'Не указан');
+document.getElementById('inst-complete-btn').classList.toggle('hidden', booking.status === 'completed');
+document.getElementById('inst-action-bar').classList.remove('hidden');
+}
+async function confirmLessonDone() {
+if (!selectedInstBooking) return;
+await db.collection('bookings').doc(selectedInstBooking.docId).update({
+status: 'completed',
+completedAt: Date.now()
+});
+selectedInstBooking = null;
+document.getElementById('inst-action-bar').classList.add('hidden');
+}
+async function cancelSelectedInstBooking() {
+if (!selectedInstBooking) return;
+if (!confirm('Отменить запись ученика: ' + selectedInstBooking.studentName + '?')) return;
+await db.collection('bookings').doc(selectedInstBooking.docId).delete();
+selectedInstBooking = null;
+document.getElementById('inst-action-bar').classList.add('hidden');
+}
+async function startNewWeek() {
+const active = getActiveBookings();
+const completedCurrent = active.filter(function(b) { return (Number(b.weekOffset) || 0) === 0 && b.status === 'completed'; });
+const nextWeekItems = active.filter(function(b) { return (Number(b.weekOffset) || 0) === 1; });
+if (!confirm('Перейти на новую неделю?\n• Откатанные уроки текущей недели (' + completedCurrent.length + ') уйдут в архив.\n• Записи (' + nextWeekItems.length + ') и график со следующей недели перенесутся в текущую.')) return;
+for (let i = 0; i < completedCurrent.length; i++) {
+await db.collection('bookings').doc(completedCurrent.at(i).docId).update({ archived: true });
+}
+for (let j = 0; j < nextWeekItems.length; j++) {
+await db.collection('bookings').doc(nextWeekItems.at(j).docId).update({ weekOffset: 0 });
+}
+// Переносим настройки графика следующей недели на текущую
+allWeeksSchedule.week0 = Object.assign({}, allWeeksSchedule.week1);
+const schedId = (currentUser.school + '' + currentUser.instructor).replace(/\s+/g, '');
+await db.collection('schedules').doc(schedId).set({
+school: currentUser.school,
+instructor: currentUser.instructor,
+week0: allWeeksSchedule.week0,
+week1: allWeeksSchedule.week1
+});
+alert('Расписание и график успешно обновлены для новой недели!');
+}
+</script>
+</body>
+</html>
